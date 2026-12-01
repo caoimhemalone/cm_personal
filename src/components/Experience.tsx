@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import {
   getExperience,
   getMediaUrl,
@@ -32,6 +33,7 @@ function EmployerLogo({ mediaId, employer }: EmployerLogoProps) {
   )
 }
 function Experience() {
+  const { pathname } = useLocation()
   const [experiences, setExperiences] = useState<WordPressExperience[]>([])
   const [error, setError] = useState<string | null>(null)
 
@@ -98,6 +100,17 @@ function Experience() {
           </article>
         ))}
       </div>
+
+      {pathname !== '/experience' && (
+        <div className="mt-6 flex justify-center">
+          <Link
+            to="/experience"
+            className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-stone-900 hover:bg-stone-200"
+          >
+            All Experience
+          </Link>
+        </div>
+      )}
     </section>
   )
 }

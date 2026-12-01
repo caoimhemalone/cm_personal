@@ -73,3 +73,28 @@ export default defineConfig([
 ])
 
 ```
+
+## Starting the local projects
+
+### WordPress CMS (`../wordpress_cms`)
+
+This is a local WordPress site, not a Node/Vite app, so `npm run dev` does not start it. It runs in the **Local** desktop app.
+
+#### First-time setup
+
+1. Install and open [Local](https://localwp.com/) for macOS.
+2. If `wordpress_cms` is already listed in Local, select it and click **Start site**.
+3. If it is not listed, import the existing Local site files: zip the entire `wordpress_cms` folder (including `app`, `conf`, and `logs`), then drag the zip into Local or choose **Import** from the app menu. The folder includes the WordPress files and database dump needed for restoration.
+4. After the import finishes, select the site and click **Start site**. Use the site URL and WordPress admin link shown in Local to open the site or sign in.
+
+For Local’s official instructions, see [Install Local](https://localwp.com/help-docs/getting-started/installing-local/) and [restore from Local site files](https://localwp.com/help-docs/getting-started/how-to-import-a-wordpress-site-into-local/).
+
+### `cm_personal` (this project)
+
+From this directory, install dependencies once with `npm install`, then start the Vite development server with:
+
+```sh
+npm run dev
+```
+
+Open the local URL printed by Vite in your browser.

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { getMediaUrl } from '../lib/wordpress';
+import { getMediaUrl, getProjectDescription } from '../lib/wordpress';
 import type { WordPressProject } from '../lib/wordpress';
+import { Link } from 'react-router';
 
 type ProjectCardProps = {
     project: WordPressProject
@@ -35,6 +36,8 @@ function ProjectCard({ project }: ProjectCardProps) {
     project.acf.start_date,
     project.acf.end_date,
   )
+  const projectUrl = project.acf.project_url?.trim()
+  const hasDescription = Boolean(getProjectDescription(project))
 
   useEffect(() => {
     const mediaId = project.acf.project_thumbnail
@@ -82,14 +85,23 @@ function ProjectCard({ project }: ProjectCardProps) {
                 </ul>
 
               <div className='mt-auto'>
-              <a
-              className="mt-5 inline-block text-sm font-medium text-stone-100 hover:underline p-6"
-              href={project.acf.project_url}
-              target="_blank"
-              rel="noreferrer"
-              >
-                View project
-              </a>
+              {projectUrl ? (
+                <a
+                  className="mt-5 inline-block p-6 text-sm font-medium text-stone-100 hover:underline"
+                  href={projectUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View project
+                </a>
+              ) : hasDescription ? (
+                <Link
+                  className="mt-5 inline-block p-6 text-sm font-medium text-stone-100 hover:underline"
+                  to={`/projects/${project.slug}`}
+                >
+                  View project
+                </Link>
+              ) : null}
               <p className="text-xs text-stone-100 px-6">Worked on for: {duration}</p>
               </div>
             </article>
