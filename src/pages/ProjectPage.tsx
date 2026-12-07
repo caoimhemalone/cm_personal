@@ -12,7 +12,10 @@ function ProjectPage() {
   const [projects, setProjects] = useState<WordPressProject[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null)
+  const [thumbnail, setThumbnail] = useState<{
+    mediaId: number
+    url: string
+  } | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -42,18 +45,17 @@ function ProjectPage() {
   const project = projects.find((item) => item.slug === slug)
   const description = project ? getProjectDescription(project) : ''
   const mediaId = project?.acf.project_thumbnail
+  const thumbnailUrl =
+    thumbnail && thumbnail.mediaId === mediaId ? thumbnail.url : null
 
   useEffect(() => {
-    if (!mediaId) {
-      setThumbnailUrl(null)
-      return
-    }
+    if (!mediaId) return
 
     let cancelled = false
 
     getMediaUrl(mediaId)
       .then((url) => {
-        if (!cancelled) setThumbnailUrl(url)
+        if (!cancelled) setThumbnail({ mediaId, url })
       })
       .catch((mediaError: unknown) => {
         if (!cancelled) {
