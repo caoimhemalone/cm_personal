@@ -16,6 +16,7 @@ dist-ssr
 # Env files with secrets (commit .env.example if you add one)
 *.local
 .env
+.env.local
 .env.*
 !.env.example
 

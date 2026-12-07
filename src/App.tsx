@@ -1,7 +1,6 @@
 import { Outlet, Route, Routes } from 'react-router';
 import Footer from './components/Footer';
 import Header from './components/Header';
-import ContactPage from './pages/ContactPage';
 import ExperiencePage from './pages/ExperiencePage';
 import HomePage from './pages/HomePage';
 import PhotographyPage from './pages/PhotographyPage';
@@ -36,7 +35,6 @@ function App() {
         <Route path="/projects/:slug" element={<ProjectPage />} />
         <Route path='/photography' element={<PhotographyPage />} />
         <Route path='/experience' element={<ExperiencePage />} />
-        <Route path='/contact' element={<ContactPage />} />
       </Route>
     </Routes>
   )

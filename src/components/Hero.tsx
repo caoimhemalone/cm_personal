@@ -1,5 +1,3 @@
-import { Link } from 'react-router'
-
 function Hero() {
   return (
     <section className="flex flex-col items-center px-4 pb-10 pt-12 text-center sm:pb-14 sm:pt-16">
@@ -27,12 +25,14 @@ function Hero() {
       </p>
 
       <div className="mt-7 flex flex-wrap justify-center gap-3">
-        <Link
-          to="/contact"
+        <a
+          href="https://www.linkedin.com/in/caoimhemalone/"
+          target="_blank"
+          rel="noreferrer"
           className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-stone-900 hover:bg-stone-200"
         >
           Get in touch
-        </Link>
+        </a>
 
         <a
           href="/cv.pdf"

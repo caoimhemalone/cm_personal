@@ -6,7 +6,6 @@ const links = [
     { label: 'Projects', to: '/projects' },
     { label: 'Photography', to: '/photography' },
     { label: 'Experience', to: '/experience' },
-    { label: 'Contact', to: '/contact' },
   ]
 
 function Header() {
@@ -44,6 +43,15 @@ function Header() {
                         {link.label}
                     </NavLink>
                     ))}
+                    <a
+                        href="https://www.linkedin.com/in/caoimhemalone/"
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => setMenuOpen(false)}
+                        className="text-stone-400 hover:text-white"
+                    >
+                        Contact
+                    </a>
                 </nav>
             </div>
         </header>
