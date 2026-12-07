@@ -1,10 +1,12 @@
 import { Outlet, Route, Routes } from 'react-router';
-import Experience from './components/Experience';
-import ExperienceWith from './components/ExperienceWith';
 import Footer from './components/Footer';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import Projects from './components/Projects';
+import ContactPage from './pages/ContactPage';
+import ExperiencePage from './pages/ExperiencePage';
+import HomePage from './pages/HomePage';
+import PhotographyPage from './pages/PhotographyPage';
+import ProjectPage from './pages/ProjectPage';
+import ProjectsPage from './pages/ProjectsPage';
 
 
 function SiteLayout() {
@@ -12,47 +14,12 @@ function SiteLayout() {
     <div className='min-h-screen bg-army-black text-tech-white'>
       <Header />
 
-      <main className='mx-auto max-w-3xl px-6 py-12 sm:py-20'>
+      <main className='mx-auto max-w-5xl px-6 py-12 sm:py-20'>
         <Outlet />
       </main>
 
       <Footer />
     </div>
-  )
-}
-
-function HomePage() {
-  return (
-    <>
-      <Hero />
-      <ExperienceWith />
-      <Projects />
-      <Experience />
-    </>
-  )
-}
-
-function ExperiencePage() {
-  return (
-    <section>
-      <h1 className='text-3xl font-semibold'>Experience</h1>
-      <p className='mt-4 text-stone-600'>
-        We'll add your work history here.
-      </p>
-    </section>
-  )
-}
-
-function ContactPage() {
-  return (
-    <section>
-      <h1 className='text-3xl font-semibold'>Contact</h1>
-      <p className='mt-4 text-stone-600'>
-        <a className='underline' href="">
-          Email Me
-        </a>
-      </p>
-    </section>
   )
 }
 
@@ -65,7 +32,9 @@ function App() {
     <Routes>
       <Route element={<SiteLayout />}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:slug" element={<ProjectPage />} />
+        <Route path='/photography' element={<PhotographyPage />} />
         <Route path='/experience' element={<ExperiencePage />} />
         <Route path='/contact' element={<ContactPage />} />
       </Route>

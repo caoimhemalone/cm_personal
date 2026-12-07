@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import {
   getProjects,
   type WordPressProject,
@@ -6,8 +7,15 @@ import {
 import ProjectCard from './ProjectCard'
 
 function Projects() {
+  const { pathname } = useLocation()
   const [projects, setProjects] = useState<WordPressProject[]>([])
   const [error, setError] = useState<string | null>(null)
+  const sortedProjects = [...projects].sort((a, b) => {
+    const dateA = a.acf.end_date || a.acf.start_date || a.date
+    const dateB = b.acf.end_date || b.acf.start_date || b.date
+    return dateB.localeCompare(dateA)
+  })
+  const visibleProjects = pathname === '/' ? sortedProjects.slice(0, 6) : sortedProjects
 
   useEffect(() => {
     getProjects()
@@ -29,11 +37,27 @@ function Projects() {
       </h2>
       {error && <p role="alert">{error}</p>}
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
+        {visibleProjects.map((project, index) => (
+          <div
+            key={project.id}
+            className={pathname === '/' && index >= 4 ? 'hidden lg:block' : undefined}
+          >
+            <ProjectCard project={project} />
+          </div>
         ))}
       </div>
+
+      {pathname !== '/projects' && (
+        <div className="mt-6 flex justify-center">
+          <Link
+            to="/projects"
+            className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-stone-900 hover:bg-stone-200"
+          >
+            All Projects
+          </Link>
+        </div>
+      )}
     </section>
   )
 }
