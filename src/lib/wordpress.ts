@@ -38,7 +38,7 @@ export type WordPressProject = {
     title: {
       rendered: string
     }
-    excerpt: {
+  excerpt?: {
       rendered: string
     }
     acf: {
@@ -47,7 +47,21 @@ export type WordPressProject = {
       start_date: string
       end_date: string
       project_thumbnail: number
+      description?: string
     }
+}
+
+export function getProjectDescription(project: WordPressProject): string {
+  const description = project.acf.description?.trim()
+
+  if (description) return description
+
+  const renderedExcerpt = project.excerpt?.rendered
+  if (!renderedExcerpt) return ''
+
+  const excerpt = document.createElement('template')
+  excerpt.innerHTML = renderedExcerpt
+  return excerpt.content.textContent?.replace(/\s+/g, ' ').trim() ?? ''
 }
 
 export async function getExperience(): Promise<WordPressExperience[]> {
