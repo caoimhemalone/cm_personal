@@ -1,7 +1,11 @@
 @theme {
   --color-army-black: #171615;
+  --color-coral-orange: #FF873B;
   --color-neutral-stone: #a8a29e;
   --color-retro-black: #1f1f1f;
+  --color-royal-pastel-red: #f67c7c;
   --color-tech-white: #f5f5f5;
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
+
+/* https://www.color-name.com */

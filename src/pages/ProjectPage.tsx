@@ -6,6 +6,7 @@ import {
   getProjects,
   type WordPressProject,
 } from '../lib/wordpress'
+import TechnologyTags from '../components/TechnologyTags';
 
 function ProjectPage() {
   const { slug } = useParams()
@@ -85,13 +86,16 @@ function ProjectPage() {
   }
 
   return (
-    <article>
+    <article className="project-article">
       <Link className="mb-6 inline-block text-sm text-stone-400 hover:text-white" to="/projects">
         ← All projects
       </Link>
       <h1 className="text-3xl font-semibold">{project.title.rendered}</h1>
       <p className="mt-2 text-sm text-stone-400">
-        Worked on: {formatProjectDate(project.acf.start_date)} – {project.acf.end_date ? formatProjectDate(project.acf.end_date) : 'Present'}
+        Worked on: {formatProjectDate(project.acf.start_date)} –{' '}
+        {project.acf.end_date
+          ? formatProjectDate(project.acf.end_date)
+          : 'Present'}
       </p>
       {thumbnailUrl && (
         <img
@@ -100,9 +104,9 @@ function ProjectPage() {
           alt={`${project.title.rendered} project thumbnail`}
         />
       )}
-      <p className="mt-6 whitespace-pre-line leading-7 text-stone-300">
-        {description}
-      </p>
+
+      <TechnologyTags technologies={project.acf.technologies.split(',').map((item) => item.trim()).filter(Boolean)} />
+      <div dangerouslySetInnerHTML={{ __html: description }} />
     </article>
   )
 }
