@@ -10,22 +10,20 @@ function AboutPage() {
         </h1>
       </header>
 
+      <img
+        src="/headshot.JPG"
+        alt="Caoimhe Kearney"
+        className="mx-auto mt-8 aspect-[16/9] w-4/5 rounded-2xl object-cover object-center sm:aspect-[2/1] sm:w-full"
+      />
+
       <div className="mt-8 space-y-6 text-base leading-7 text-stone-300">
-        <p>
-          I’m Caoimhe, a full-stack software engineer interested in building
-          helpful products and thoughtful web experiences. I’m based in Dublin,
-          Ireland.
-        </p>
-        <p>
-          I enjoy working across the stack, from shaping a clear, responsive
-          interface to building the systems and integrations that support it.
-          My projects include React websites and WordPress-powered experiences.
-        </p>
-        <p>
-          I care about making software useful, accessible, and straightforward
-          to maintain. Take a look at my projects to see some of the work I’ve
-          delivered.
-        </p>
+        <p>I'm Caoimhe (key-vah), a full-stack software developer based in Dublin, Ireland, with over eight years of professional experience building web applications and digital products.</p>
+
+        <p>Throughout my career, I've worked across a range of projects, from multi-brand websites and content platforms to sports betting applications and API-driven products. My experience spans PHP, Laravel, React, JavaScript and WordPress, with a particular interest in frontend development and creating intuitive, responsive user experiences.</p>
+
+        <p>I've also taken on lead developer responsibilities, working with distributed teams, making technical decisions and guiding projects from initial concepts through to production. Alongside my full-time roles, I've worked independently as a freelance developer, delivering websites end to end for clients across different industries.</p>
+
+        <p>I enjoy solving practical problems, exploring new technologies and building software that's useful, accessible and straightforward to maintain.</p>
       </div>
 
       <a
