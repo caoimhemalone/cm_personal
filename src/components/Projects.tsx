@@ -37,7 +37,7 @@ function Projects() {
       </h2>
       {error && <p role="alert">{error}</p>}
 
-      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         {visibleProjects.map((project, index) => (
           <div
             key={project.id}

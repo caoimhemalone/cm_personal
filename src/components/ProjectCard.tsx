@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { getMediaUrl, getProjectDescription } from '../lib/wordpress';
 import type { WordPressProject } from '../lib/wordpress';
 import { Link } from 'react-router';
+import TechnologyTags from './TechnologyTags';
 
 type ProjectCardProps = {
     project: WordPressProject
@@ -38,6 +39,10 @@ function ProjectCard({ project }: ProjectCardProps) {
   )
   const projectUrl = project.acf.project_url?.trim()
   const hasDescription = Boolean(getProjectDescription(project))
+  const technologies = project.acf.technologies
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean)
 
   useEffect(() => {
     const mediaId = project.acf.project_thumbnail
@@ -74,20 +79,12 @@ function ProjectCard({ project }: ProjectCardProps) {
                   />
                 )}
                 <h3 className="text-lg font-semibold px-6 text-stone-100">{project.title.rendered}</h3>
-                <ul className="mt-4 flex flex-wrap gap-2 px-6">
-                  {project.acf.technologies.split(',').map((item) => (
-                    <li
-                    key={item.trim()}
-                    className="rounded-full bg-stone-100 px-3 py-1 text-xs text-stone-700">
-                      {item.trim()}
-                    </li>
-                  ))}
-                </ul>
+                <TechnologyTags technologies={technologies} limit={5}/>
 
               <div className='mt-auto'>
               {projectUrl ? (
                 <a
-                  className="mt-5 inline-block p-6 text-sm font-medium text-stone-100 hover:underline"
+                  className="mt-5 ml-5 inline-block text-sm font-medium hover:underline rounded-full bg-stone-100 px-5 py-3"
                   href={projectUrl}
                   target="_blank"
                   rel="noreferrer"
@@ -96,7 +93,7 @@ function ProjectCard({ project }: ProjectCardProps) {
                 </a>
               ) : hasDescription ? (
                 <Link
-                  className="mt-5 inline-block p-6 text-sm font-medium text-stone-100 hover:underline"
+                  className="mt-5 ml-5 inline-block p-6 text-sm font-medium hover:underline rounded-full bg-stone-100 px-5 py-3"
                   to={`/projects/${project.slug}`}
                 >
                   View project

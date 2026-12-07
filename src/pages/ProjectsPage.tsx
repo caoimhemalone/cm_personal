@@ -1,7 +1,11 @@
 import Projects from '../components/Projects';
 
 function ProjectsPage() {
-  return <Projects />
+  return (
+    <div id='projects-page'> 
+      <Projects />
+    </div>
+  )
 }
 
 export default ProjectsPage;

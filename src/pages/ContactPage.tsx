@@ -1,13 +1,12 @@
 function ContactPage() {
   return (
-    <section>
-      <h1 className='text-3xl font-semibold'>Contact</h1>
-      <p className='mt-4 text-stone-600'>
-        <a className='underline' href="">
-          Email Me
-        </a>
-      </p>
-    </section>
+    <div id="contact-page">
+      <section id="experience" className="scroll-mt-24">
+        <h2 className="text-center text-2xl font-bold uppercase tracking-wide text-sky-400">
+          Contact Me
+        </h2>
+      </section>
+    </div>
   )
 }
 

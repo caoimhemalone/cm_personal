@@ -1,7 +1,11 @@
 import Experience from '../components/Experience';
 
 function ExperiencePage() {
-  return <Experience />
+  return (
+    <div id="experience-page">
+      <Experience />
+    </div>
+  )
 }
 
 export default ExperiencePage;
