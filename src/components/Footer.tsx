@@ -1,6 +1,7 @@
 import type { IconType } from 'react-icons';
 import { FaLinkedin } from 'react-icons/fa';
 import { SiGithub, SiYoutube } from 'react-icons/si';
+import { Link } from 'react-router';
 
 
 type SocialLink = {
@@ -34,6 +35,17 @@ function Footer() {
                 <p className="text-center">
                     &copy; {new Date().getFullYear()} Caoimhe Kearney. All rights reserved.
                 </p>
+
+                <nav aria-label="Legal and privacy links" className="flex items-center gap-4">
+                    <Link to="/privacy-policy" className="hover:text-tech-white">Privacy policy</Link>
+                    <button
+                        type="button"
+                        className="hover:text-tech-white"
+                        onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}
+                    >
+                        Cookie settings
+                    </button>
+                </nav>
 
                 <nav aria-label="Social links">
                     <ul className="flex items-center gap-4">
