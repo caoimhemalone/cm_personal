@@ -98,3 +98,16 @@ npm run dev
 ```
 
 Open the local URL printed by Vite in your browser.
+
+### Google Analytics 4 through Google Tag Manager
+
+The site uses the Tag Manager container `GTM-M2PJSV4R`. It loads only after a visitor allows analytics in the consent banner. The app sends a `portfolio_page_view` data-layer event for each React route.
+
+To connect a GA4 property:
+
+1. In Google Analytics, create a GA4 property and a Web data stream for `https://keyvah.dev`. Copy its Measurement ID (`G-...`).
+2. In Google Tag Manager, create a **Google tag** with that Measurement ID and an **Initialization – All Pages** trigger. Set `send_page_view` to `false` so the app's route events are used.
+3. Create a **Google Analytics: GA4 Event** tag with event name `page_view`. Set its `page_path`, `page_location`, and `page_title` parameters from Data Layer Variables of the same names. Trigger it on the custom event `portfolio_page_view`.
+4. Publish the Tag Manager container.
+
+The container ID is public and is already configured in the app. Before consent, neither Google Tag Manager nor the Analytics tag loads. After consent is withdrawn, the app sends denied consent, stops sending route events, and removes GA cookies it can access. Google's instructions: [create a GA4 property and web stream](https://support.google.com/analytics/answer/9304153) and [configure consent mode](https://developers.google.com/tag-platform/security/guides/consent).
