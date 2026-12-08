@@ -5,7 +5,7 @@ const links = [
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about-me' },
     { label: 'Projects', to: '/projects' },
-    { label: 'Photography', to: '/photography' },
+    { label: 'Photography', href: 'https://www.keyvah.photography' },
     { label: 'Experience', to: '/experience' },
   ]
 
@@ -30,19 +30,27 @@ function Header() {
                 </button>
 
                 <nav aria-label="Main navigation" className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col gap-4 bg-retro-black p-4 md:static md:flex md:flex-row md:items-center md:gap-6 md:bg-transparent md:p-0`} id="site-navigation">
-                    {links.map((link) => (
+                    {links.map((link) => link.href ? (
+                        <a
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="text-stone-400 hover:text-white"
+                            target='_blank'
+                        >
+                            {link.label}
+                        </a>
+                    ) : (
                         <NavLink
-                        key={link.to}
-                        to={link.to}
-                        onClick={() => setMenuOpen(false)}
-                        className={({ isActive }) =>
-                        isActive
-                        ? 'font-semibold text-white'
-                        : 'text-stone-400 hover:text-white'
-                        }
-                    >
-                        {link.label}
-                    </NavLink>
+                            key={link.to}
+                            to={link.to}
+                            onClick={() => setMenuOpen(false)}
+                            className={({ isActive }) =>
+                                isActive ? 'font-semibold text-white' : 'text-stone-400 hover:text-white'
+                            }
+                        >
+                            {link.label}
+                        </NavLink>
                     ))}
                     <a
                         href="https://www.linkedin.com/in/caoimhemalone/"

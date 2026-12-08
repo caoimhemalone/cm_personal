@@ -4,7 +4,6 @@ import Header from './components/Header';
 import AboutPage from './pages/AboutPage';
 import ExperiencePage from './pages/ExperiencePage';
 import HomePage from './pages/HomePage';
-import PhotographyPage from './pages/PhotographyPage';
 import ProjectPage from './pages/ProjectPage';
 import ProjectsPage from './pages/ProjectsPage';
 import PrivacyPage from './pages/PrivacyPage';
@@ -40,7 +39,6 @@ function App() {
         <Route path="/about-me" element={<AboutPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:slug" element={<ProjectPage />} />
-        <Route path='/photography' element={<PhotographyPage />} />
         <Route path='/experience' element={<ExperiencePage />} />
         <Route path='/privacy-policy' element={<PrivacyPage />} />
       </Route>
