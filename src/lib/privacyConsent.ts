@@ -1,4 +1,4 @@
-const CONSENT_STORAGE_KEY = 'keyvah-analytics-consent-v1'
+const CONSENT_STORAGE_KEY = 'keyvah-analytics-consent-v2'
 const CONSENT_MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000
 
 type StoredConsent = {

@@ -9,11 +9,13 @@ import ProjectPage from './pages/ProjectPage';
 import ProjectsPage from './pages/ProjectsPage';
 import PrivacyPage from './pages/PrivacyPage';
 import CookieConsent from './components/CookieConsent';
+import GoogleAnalytics from './components/GoogleAnalytics';
 
 
 function SiteLayout() {
   return (
     <div className='min-h-screen bg-army-black text-tech-white'>
+      <GoogleAnalytics />
       <Header />
 
       <main className='mx-auto max-w-5xl px-6 py-12 sm:py-20'>

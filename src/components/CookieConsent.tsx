@@ -30,9 +30,9 @@ function CookieConsent() {
         Your privacy choices
       </h2>
       <p className="mt-2 text-sm leading-6 text-stone-300">
-        Google Analytics is planned but is not active on this site yet. If enabled,
-        analytics will only run after you choose to allow it. You can change your
-        choice at any time in Cookie settings.{' '}
+        When configured, Google Analytics 4 will receive usage data such as pages
+        viewed and browser or device details. Analytics loads only if you allow
+        it. You can change your choice at any time in Cookie settings.{' '}
         <Link className="underline underline-offset-4" to="/privacy-policy">
           Read the privacy policy
         </Link>

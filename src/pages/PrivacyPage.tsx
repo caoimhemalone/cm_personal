@@ -55,18 +55,21 @@ function PrivacyPage() {
             remember your choice.
           </p>
           <p>
-            Google Analytics is planned but is not currently installed or active.
-            If it is enabled, this policy and the consent notice will be updated
-            with the applicable Google Analytics details before it is used. The
-            analytics script and its non-essential storage must not load unless
-            you have opted in. You may withdraw or change your choice using Cookie
-            settings at the bottom of the site.
+            The site loads Google Tag Manager only after consent and sends it
+            page-view events. When a GA4 tag is configured in that container,
+            Google Analytics 4 can process page URLs, referrers, browser and
+            device details, engagement information, and a pseudonymous
+            identifier in first-party cookies. For visitors in the EEA, Google
+            says it uses IP addresses to derive approximate location and discards
+            them before logging data. Analytics storage is blocked until you opt
+            in. You may withdraw or change your choice using Cookie settings at
+            the bottom of the site.
           </p>
           <p>
             The site also loads the Poppins typeface from Google Fonts. When your
             browser requests that font, Google may receive technical connection
             information such as your IP address and browser details. The site
-            does not currently embed third-party videos or analytics scripts.
+            does not currently embed third-party videos.
           </p>
         </section>
 
@@ -76,9 +79,8 @@ function PrivacyPage() {
             Technical information is used by service providers to deliver the
             website, maintain security, and troubleshoot service issues. The
             intended legal basis is legitimate interests in operating and
-            securing the website. If Google Analytics is enabled in the future,
-            the legal basis for analytics will be your consent. You can use the
-            site without accepting analytics.
+            securing the website. The legal basis for Analytics processing is
+            your consent. You can use the site without accepting analytics.
           </p>
         </section>
 
@@ -89,9 +91,9 @@ function PrivacyPage() {
             content management host, and Google when your browser requests Google
             Fonts. Their infrastructure may be located outside Ireland or the
             European Economic Area. These providers handle data under their own
-            terms and privacy information. If Google Analytics is introduced, the
-            relevant data recipients and transfer safeguards will be described
-            here before activation.
+            terms and privacy information. If a GA4 tag is configured, Google may
+            process Analytics data under its applicable data processing terms
+            and transfer safeguards.
           </p>
         </section>
 
