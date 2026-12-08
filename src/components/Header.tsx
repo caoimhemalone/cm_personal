@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router';
 
-const links = [
+const links: Array<
+    | { label: string; to: string }
+    | { label: string; href: string }
+> = [
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about-me' },
     { label: 'Projects', to: '/projects' },
@@ -30,7 +33,7 @@ function Header() {
                 </button>
 
                 <nav aria-label="Main navigation" className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col gap-4 bg-retro-black p-4 md:static md:flex md:flex-row md:items-center md:gap-6 md:bg-transparent md:p-0`} id="site-navigation">
-                    {links.map((link) => link.href ? (
+                    {links.map((link) => 'href' in link ? (
                         <a
                             key={link.href}
                             href={link.href}
